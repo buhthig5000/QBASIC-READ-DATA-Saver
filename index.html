@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image → QBASIC READ/DATA Saver</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Image → QBASIC READ / DATA</h1>
+      <p class="tag">Convert an image into QBASIC DATA statements and export a .BAS loader.</p>
+    </header>
+
+    <section class="controls">
+      <label class="file">
+        Select image
+        <input id="imgInput" type="file" accept="image/*">
+      </label>
+
+      <div class="row">
+        <label>Width (pixels)
+          <input id="widthInput" type="number" min="8" max="800" value="160">
+        </label>
+        <label>Height (pixels)
+          <input id="heightInput" type="number" min="8" max="800" value="120">
+        </label>
+        <label>Grayscale
+          <input id="grayscale" type="checkbox" checked>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="convertBtn" class="btn">Convert</button>
+        <button id="downloadBasBtn" class="btn" disabled>Download .BAS</button>
+        <button id="downloadDataBtn" class="btn" disabled>Download DATA .txt</button>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+      <div class="output">
+        <label>QBASIC DATA preview</label>
+        <textarea id="dataOut" readonly></textarea>
+      </div>
+    </section>
+
+    <footer>
+      <small>Produces DATA statements with comma-separated values per row. Values are 0–255 (grayscale) or RGB triplets when grayscale unchecked.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
